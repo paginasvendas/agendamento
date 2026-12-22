@@ -171,6 +171,16 @@ function dataDeISO(iso){var p=iso.split("-");return new Date(+p[0],+p[1]-1,+p[2]
 function addDias(iso,n){var d=dataDeISO(iso);d.setDate(d.getDate()+n);return isoDe(d);}
 function fmtData(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
 function fmtDinheiro(v){return "R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+var RAMO_NOMES={barbearia:"Barbearia",manicure:"Manicure/Pedicure",salao:"Salão de beleza",
+ estetica:"Estética/Sobrancelha/Cílios",cabeleireiro:"Cabeleireiro",lashSobrancelha:"Lash e sobrancelha",
+ psicologo:"Psicólogo",fisioterapeuta:"Fisioterapeuta",nutricionista:"Nutricionista",
+ personalTrainer:"Personal trainer",terapeuta:"Terapeuta",massoterapeuta:"Massoterapeuta",
+ consultorio:"Consultório",esteticaAutomotiva:"Estética automotiva",mecanica:"Serviço mecânico",outro:"Outro"};
+function ramoBonito(n){
+ n=n||{};var ramo=String(n.ramo||"").trim();
+ if(ramo==="outro")return String(n.ramoOutro||n.ramo_outro||RAMO_NOMES.outro);
+ return RAMO_NOMES[ramo]||ramo;
+}
 function fotoSegura(f){f=String(f||"");return (f.indexOf("data:image/")===0||f.indexOf("https://")===0)?f:"";}
 function corSegura(c,padrao){return /^#[0-9a-fA-F]{6}$/.test(String(c||""))?c:padrao;}
 function textoSobre(hex){
@@ -358,7 +368,7 @@ function render(){
  var html='<header class="capa"><div class="capa-in">'
   +'<span class="selo-agende">'+icone("calendario")+"Agende online</span>"
   +"<h1>"+esc(n.nome||"Agendamento")+"</h1>"
-  +(n.ramo?'<div class="ramo">'+esc(n.ramo)+"</div>":"")
+  +(ramoBonito(n)?'<div class="ramo">'+esc(ramoBonito(n))+"</div>":"")
   +'</div></header>'
   +'<div class="cartao-negocio"><div class="cartao-negocio-in">'
   +(logo?'<img class="logo" src="'+esc(logo)+'" alt="">'
@@ -388,14 +398,14 @@ function render(){
   +'<aside class="lateral"><div class="resumo-card"><h2>Resumo do agendamento</h2>'
   +'<div class="resumo-linhas" id="resumoLateral"></div>'
   +'<div class="resumo-total"><span>Total estimado</span><span class="valor" id="totalLateral">—</span></div>'
-  +'<a class="btn-whats incompleto" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Enviar aviso no WhatsApp":"Confirmar agendamento")+"</a>"
+  +'<a class="btn-whats incompleto" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
   +'<div class="garantias"><span>'+icone("check")+"Confirmação imediata, sem aprovação</span>"
   +"<span>"+icone("check")+"Pague no local, sem taxa para agendar</span></div></div>"
   +secaoHorarios()
   +(n.politica?'<section class="info-card"><h2>Política de cancelamento/atraso</h2><div class="politica">'+esc(n.politica)+"</div></section>":"")
   +"</aside></div>"
   +'<div class="rodape-fixo"><div class="rodape-in">'
-  +'<a class="btn-whats incompleto" id="btnWhats" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Enviar aviso no WhatsApp":"Confirmar agendamento")+"</a>"
+  +'<a class="btn-whats incompleto" id="btnWhats" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
   +"</div></div>";
  $("app").innerHTML=html;
  ligarEventos();atualizarResumo();
@@ -617,7 +627,7 @@ function ligarEventos(){
       :"O aviso vai pelo WhatsApp para "+esc(D.negocio.nome||"o estabelecimento")+" registrar na agenda.")
     +"</div>";
    document.querySelectorAll(".btn-whats").forEach(function(b){
-    b.innerHTML=icone("whats")+"Enviar aviso no WhatsApp";});
+    b.innerHTML=icone("whats")+"Acompanhar pedido no WhatsApp";});
   }
  });
  });
