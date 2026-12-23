@@ -398,14 +398,14 @@ function render(){
   +'<aside class="lateral"><div class="resumo-card"><h2>Resumo do agendamento</h2>'
   +'<div class="resumo-linhas" id="resumoLateral"></div>'
   +'<div class="resumo-total"><span>Total estimado</span><span class="valor" id="totalLateral">—</span></div>'
-  +'<a class="btn-whats incompleto" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
+  +'<a class="btn-whats incompleto" href="#" rel="noopener">'+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
   +'<div class="garantias"><span>'+icone("check")+"Confirmação imediata, sem aprovação</span>"
   +"<span>"+icone("check")+"Pague no local, sem taxa para agendar</span></div></div>"
   +secaoHorarios()
   +(n.politica?'<section class="info-card"><h2>Política de cancelamento/atraso</h2><div class="politica">'+esc(n.politica)+"</div></section>":"")
   +"</aside></div>"
   +'<div class="rodape-fixo"><div class="rodape-in">'
-  +'<a class="btn-whats incompleto" id="btnWhats" href="#" rel="noopener">'+icone("whats")+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
+  +'<a class="btn-whats incompleto" id="btnWhats" href="#" rel="noopener">'+(estado.confirmado?"Acompanhar pedido no WhatsApp":"Confirmar agendamento")+"</a>"
   +"</div></div>";
  $("app").innerHTML=html;
  ligarEventos();atualizarResumo();
@@ -627,7 +627,7 @@ function ligarEventos(){
       :"O aviso vai pelo WhatsApp para "+esc(D.negocio.nome||"o estabelecimento")+" registrar na agenda.")
     +"</div>";
    document.querySelectorAll(".btn-whats").forEach(function(b){
-    b.innerHTML=icone("whats")+"Acompanhar pedido no WhatsApp";});
+    b.textContent="Acompanhar pedido no WhatsApp";});
   }
  });
  });
